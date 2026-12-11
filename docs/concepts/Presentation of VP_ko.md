@@ -20,11 +20,12 @@ VP 제출
 
 - 주제 : VP 제출의 개념 설명
 - 작성 : 오픈소스개발팀
-- 일자 : 2024-10-18
-- 버전 : v1.0.0
+- 일자 : 2026-11-12
+- 버전 : v3.0.0
 
 | 버전 | 일자       | 변경         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-12 | 링크 수정 |
 | v1.0.0  | 2024-10-18 | 최초 작성 |
 
 <br>
@@ -78,11 +79,11 @@ VP 제출 순서는 다음과 같다.
 
 | 참조명             | 문서명                                      | 위치 |
 | ------------------ | ------------------------------------------- | ---- |
-| [OSD]              | OpenDID Schema Definition Language          |      |
-| [DATA-SPEC]        | (OpenDID) 데이터 명세서(Data Specification) |      |
-| [VC-FORMAT]        | (OpenDID) VC format                         |      |
-| [VP-FORMAT]        | (OpenDID) VP format                         |      |
-| [PROFILE-FORMAT]   | (OpenDID) Profile format                    |      |
+| [OSD]              | OpenDID Schema Definition Language          | [OpenDID Schema Definition Language_ko.md](./../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [DATA-SPEC]        | (OpenDID) 데이터 명세서(Data Specification) | [Data Specification_ko.md](./../data%20standard/data%20specification/Data%20Specification_ko.md) |
+| [VC-FORMAT]        | (OpenDID) VC format                         | [VC format_ko.md](./../data%20standard/verifiable%20credential%20format/VC%20format_ko.md) |
+| [VP-FORMAT]        | (OpenDID) VP format                         | [VP format_ko.md](./../data%20standard/verifiable%20credential%20format/VP%20format_ko.md) |
+| [PROFILE-FORMAT]   | (OpenDID) Profile format                    | [Profile format_ko.md](./../data%20standard/verifiable%20credential%20format/Profile%20format_ko.md) |
 
 
 <div style="page-break-after: always;"></div>

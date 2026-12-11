@@ -20,14 +20,15 @@ Credential Format
 
 - Subject: Definition of Credential Data Format
 - Author: Dongjun Park
-- Date: 2025-04-30
-- Version: v1.0.0
+- Date: 2026-10-13
+- Version: v3.0.0
 
 Revision History
 ---
 
 | Version | Date       | Description                         |
 | ------- | ---------- | ----------------------------------- |
+| v3.0.0  | 2026-10-13 | Revise wording |
 | v0.0.1  | 2025-04-30 | Initial draft                       |
 
 <div style="page-break-after: always;"></div>
@@ -62,8 +63,8 @@ The `signatureCorrectnessProof` proves the correctness of the signature.
 
 | Reference Name     | Document Name                                 | Location |
 | ------------------ | --------------------------------------------- | -------- |
-| [OSD]              | OpenDID Schema Definition Language            |          |
-| [ZKP-DATA-SPEC]    | OpenDID ZKP Data Specification                |          |
+| [OSD]              | OpenDID Schema Definition Language            | [OpenDID Schema Definition Language.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language.md) |
+| [ZKP-DATA-SPEC]    | OpenDID ZKP Data Specification                | [ZKP Data Specification.md](./../data%20specification/ZKP%20Data%20Specification.md) |
 
 <div style="page-break-after: always;"></div>
 
@@ -73,7 +74,7 @@ For undefined items, refer to `[ZKP-DATA-SPEC]`.
 
 ### 2.1. Credential Object
 
-The `Vc` object is a Verifiable Credential issued by the Issuer to the Holder and has the following structure:
+The `Credential` object is a Verifiable Credential issued by the Issuer to the Holder and has the following structure:
 
 - Credential Metadata  
 - Claim(s)  

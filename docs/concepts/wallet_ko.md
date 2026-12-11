@@ -2,11 +2,12 @@
 
 - 주제 : 월렛 설명
 - 작성 : 오픈소스개발팀
-- 일자 : 2024-10-18
-- 버전 : v1.0.0
+- 일자 : 2026-11-04
+- 버전 : v3.0.0
 
 | 버전 | 일자       | 변경         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-04 | 로컬 Wallet Token 추가, 오타 수정 |
 | v1.0.0  | 2024-10-18 | 최초 작성 |
 
 <br>
@@ -28,6 +29,8 @@ Wallet Token을 발급하는 과정은 다음과 같습니다.
 1. App 검증: Wallet은 App이 인가된 App인지 인가앱 서비스를 통해서 확인합니다. (인가앱 서비스는 Open DID 시스템에 등록되어 있어야 합니다)
 2. User 검증: Wallet은 User가 Wallet에 접근할 수 있는지 인가앱 서비스를 통해서 확인합니다.
 3. Wallet Token 생성: Wallet은 Wallet Token을 생성합니다.
+
+OpenDID 3.0부터 VC 조회와 VP 제출 용도로는 인가앱 서비스를 거치지 않는 로컬 Wallet Token을 발급할 수 있습니다. 자세한 내용은 [Open DID Token](./token_ko.md)을 참조하세요.
 
 Wallet Token은 유효시간이 있으며, 해당 시간 내에만 사용할 수 있습니다. 
 
@@ -60,7 +63,7 @@ Cloud Wallet은 클라우드 기반으로 제공되는 Wallet입니다. Cloud Wa
 ## Wallet Data
 Open DID를 구성하는 서버와 App은 Wallet을 가지고 있습니다. 이 장에서는 Wallet에 저장되어 있는 데이터에 대해 설명합니다.
 
-**주의:** Wallet Data에 초점을 맞추기 위하여 **이 장에서는 Filw Wallet이라 가정하고 설명합니다.**
+**주의:** Wallet Data에 초점을 맞추기 위하여 **이 장에서는 File Wallet이라 가정하고 설명합니다.**
 
 ### Server Wallet
 서버의 Wallet은 서비스의 정보를 안전하게 저장하고 관리하는 역할을 합니다. 서버는 서비스 단위로 Wallet을 가지고 있습니다. 

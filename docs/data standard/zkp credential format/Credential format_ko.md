@@ -21,8 +21,8 @@ Credential format
 - 주제
     - Credential 데이터 형식 정의
 - 작성: 박동준
-- 일자: 2025-04-30
-- 버전: v1.0.0
+- 일자: 2026-10-13
+- 버전: v3.0.0
 
 
 개정이력
@@ -30,6 +30,7 @@ Credential format
 
 | 버전   | 일자       | 변경 내용                                    |
 | ------ | ---------- | -------------------------------------------- |
+| v3.0.0 | 2026-10-13 | 문구 수정 |
 | v1.0.0 | 2025-04-30 | 초안                                         |
 
 
@@ -66,8 +67,8 @@ signatureCorrectnessProof는 Credential이 올바르게 서명되었음을 증�
 
 | 참조명          | 문서명                                              | 위치 |
 | --------------- | --------------------------------------------------- | ---- |
-| [OSD]           | OpenDID Schema Definition Language                  |      |
-| [ZKP-DATA-SPEC] | (OpenDID) ZKP 데이터 명세서(ZKP Data Specification) |      |
+| [OSD]           | OpenDID Schema Definition Language                  | [OpenDID Schema Definition Language_ko.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [ZKP-DATA-SPEC] | (OpenDID) ZKP 데이터 명세서(ZKP Data Specification) | [ZKP Data Specification_ko.md](./../data%20specification/ZKP%20Data%20Specification_ko.md) |
 
 
 <div style="page-break-after: always;"></div>
@@ -78,7 +79,7 @@ signatureCorrectnessProof는 Credential이 올바르게 서명되었음을 증�
 
 ### 2.1. `Credential` object
 
-`Vc` 객체는 이슈어가 Holder에게 발급하는 Verifiable Credential로서 아래와 같은 구조를 가진다.
+`Credential` 객체는 이슈어가 Holder에게 발급하는 Verifiable Credential로서 아래와 같은 구조를 가진다.
 
 - Credential Metadata
 - Claim(s)

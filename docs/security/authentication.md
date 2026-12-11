@@ -4,11 +4,12 @@
 
 - Subject: Authentication and Secure Channel Creation
 - Author: OpenSource Development Team
-- Date: 2024-10-18
-- Version: v1.0.0
+- Date: 2026-11-16
+- Version: v3.0.0
 
 | Version | Date       | Changes         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-16 | Fix typos, Unify TA naming |
 | v1.0.0  | 2024-10-18 | Initial version |
 
 <br>
@@ -18,7 +19,7 @@ Entities may require authentication to trust other entities accessing them.<br>
 To receive authentication, an entity signs the agreed-upon data with its key and requests authentication from the other party.<br>
 The entity which receives the signed data can authenticate and trust the entity through signature verification.
 - Use Case
-    - In OpenDID, when a user requests VC issuance, TAS verifies the Holder's DID Authentication to perform KYC on their behalf.
+    - In OpenDID, when a user requests VC issuance, TA verifies the Holder's DID Authentication to perform KYC on their behalf.
 
 ### DID-based DID Authentication
 If the entity requesting authentication (A) is registered with a DID, it generates a signature with the Key ID (KID) value registered in the DID Doc and sends it.
@@ -81,7 +82,7 @@ Each entity signs DH-related information with its private key after generating a
 The recipient verifies the signature by querying the DID Doc of the upper entity of the counterpart.<br>
 To verify the DH message signature, it verifies the signature with the public key in the certificate.
 
-AAfter signature verification, each entity performs DH and generates a symmetric key through KDF using the received temporary key's public key and its temporary key's private key.<br>
+After signature verification, each entity performs DH and generates a symmetric key through KDF using the received temporary key's public key and its temporary key's private key.<br>
 The generated symmetric key is used for data encryption and integrity check when communicating with the counterpart.
 
 ![](./images/authentication_cert_did_dh.svg)

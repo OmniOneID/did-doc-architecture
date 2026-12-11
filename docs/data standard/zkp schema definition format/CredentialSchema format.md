@@ -21,14 +21,15 @@ Credential Schema format
 - Subject
     - Definition of ZKP Credential Schema structure
 - Author: Park Dongjun
-- Date: 2025-05-13
-- Version: v1.0.1
+- Date: 2026-11-12
+- Version: v3.0.0
 
 Revision History
 ---
 
 | Version | Date       | Changes |
 |--------|------------|---------|
+| v3.0.0  | 2026-11-12 | Fix links |
 | v1.0.1 | 2025-05-13 | Added namespace (Suhyun Forten Lee) |
 | v1.0.0 | 2025-04-30 | Initial draft |
 
@@ -68,10 +69,10 @@ The format is entirely defined in OSD (OpenDID Schema Definition Language).
 
 | Reference Name       | Document Title                                    | Location |
 |----------------------|---------------------------------------------------|----------|
-| [OSD]                | OpenDID Schema Definition Language                |          |
-| [DATA-SPEC]          | (OpenDID) Data Specification                      |          |
-| [ZKP-DATA-SPEC]      | (OpenDID) ZKP Data Specification                  |          |
-| [CREDENTIAL-FORMAT]  | (OpenDID) Credential format                       |          |
+| [OSD]                | OpenDID Schema Definition Language                | [OpenDID Schema Definition Language.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language.md) |
+| [DATA-SPEC]          | (OpenDID) Data Specification                      | [Data Specification.md](./../data%20specification/Data%20Specification.md) |
+| [ZKP-DATA-SPEC]      | (OpenDID) ZKP Data Specification                  | [ZKP Data Specification.md](./../data%20specification/ZKP%20Data%20Specification.md) |
+| [CREDENTIAL-FORMAT]  | (OpenDID) Credential format                       | [Credential format.md](./../zkp%20credential%20format/Credential%20format.md) |
 
 <div style="page-break-after: always;"></div>
 

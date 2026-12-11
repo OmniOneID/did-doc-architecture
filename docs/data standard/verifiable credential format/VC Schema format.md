@@ -19,15 +19,16 @@ VC Schema format
 
 - Subject
     - Definition of VC Schema Structure
-- Author: Kang Young-ho
-- Date: 2024-09-03
-- Version: v1.0.0
+- Author: OpenSource Development Team
+- Date: 2026-11-12
+- Version: v3.0.0
 
 Revision History
 ---
 
 | Version | Date       | Changes         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-12 | Fix links |
 | v1.0.0  | 2024-09-03 | Initial version |
 
 
@@ -90,9 +91,9 @@ All formats are defined in OSD (OpenDID Schema Definition Language).
 
 | Reference Name | Document Name                             | Location |
 | -------------- | ----------------------------------------- | -------- |
-| [OSD]          | OpenDID Schema Definition Language        |          |
-| [DATA-SPEC]    | (OpenDID) Data Specification              |          |
-| [VC-FORMAT]    | (OpenDID) VC format                       |          |
+| [OSD]          | OpenDID Schema Definition Language        | [OpenDID Schema Definition Language.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language.md) |
+| [DATA-SPEC]    | (OpenDID) Data Specification              | [Data Specification.md](./../data%20specification/Data%20Specification.md) |
+| [VC-FORMAT]    | (OpenDID) VC format                       | [VC format.md](VC%20format.md) |
 
 
 <div style="page-break-after: always;"></div>

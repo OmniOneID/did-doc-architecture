@@ -15,15 +15,15 @@ puppeteer:
         fullPage: false
 ---
 
-Verifiable Crendentials format
+Verifiable Credentials format
 ==
 
 - 주제
-    - VC(Verifiable Crendentials) 데이터 형식 정의
+    - VC(Verifiable Credentials) 데이터 형식 정의
     - 엔티티별 가입증명서 VC 데이터 정의
-- 작성: 강영호
-- 일자: 2024-09-03
-- 버전: v1.0.0
+- 작성: 오픈소스개발팀
+- 일자: 2026-11-16
+- 버전: v3.0.0
 
 
 개정이력
@@ -31,6 +31,7 @@ Verifiable Crendentials format
 
 | 버전   | 일자       | 변경 내용                                    |
 | ------ | ---------- | -------------------------------------------- |
+| v3.0.0 | 2026-11-16 | OID4VCI Credential 상태 참조 추가, 오타·링크 수정, TA 명칭 통일 |
 | v1.0.0 | 2024-09-03 | 초안                                         |
 
 
@@ -52,11 +53,11 @@ Verifiable Crendentials format
         - [2.3.3. `VcAttach` object](#233-vcattach-object)
         - [2.3.4. `Vc` object](#234-vc-object)
 - [3. 가입증명서 VC](#3-가입증명서-vc)
-    - [3.1. TAS Certificate VC](#31-tas-certificate-vc)
-        - [3.1.1. Crendential Metadata](#311-crendential-metadata)
+    - [3.1. TA Certificate VC](#31-ta-certificate-vc)
+        - [3.1.1. Credential Metadata](#311-credential-metadata)
         - [3.1.2. Claims](#312-claims)
     - [3.2. Provider Certificate VC](#32-provider-certificate-vc)
-        - [3.2.1. Crendential Metadata](#321-crendential-metadata)
+        - [3.2.1. Credential Metadata](#321-credential-metadata)
         - [3.2.2. Claims](#322-claims)
 
 <!-- /TOC -->
@@ -66,7 +67,7 @@ Verifiable Crendentials format
 
 ## 1. 개요
 
-본 문서는 OpenDID에서 사용하는 Verifiable Crendentials(VC)의 데이터 구성을 정의한다.
+본 문서는 OpenDID에서 사용하는 Verifiable Credentials(VC)의 데이터 구성을 정의한다.
 기본적인 규정은 W3C의 `[VC-MODEL]` (Verifiable Credentials Data Model v2.0)을 준수한다.
 
 아래 사항에 대해서는 본 문서에서 정의한 것을 준수하여야 한다.
@@ -90,8 +91,8 @@ Verifiable Crendentials format
 | [VC-MODEL]  | Verifiable Credentials Data Model v2.0               | https://www.w3.org/TR/vc-data-model-2.0/ |
 | [VC-IMPL]   | Verifiable Credentials Implementation Guidelines 1.0 | https://www.w3.org/TR/vc-imp-guide/      |
 | [VC-DATA]   | Verifiable Credential Data Integrity 1.0             | https://w3c.github.io/vc-data-integrity  |
-| [OSD]       | OpenDID Schema Definition Language                   |                                          |
-| [DATA-SPEC] | (OpenDID) 데이터 명세서(Data Specification)          |                                          |
+| [OSD]       | OpenDID Schema Definition Language                   | [OpenDID Schema Definition Language_ko.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [DATA-SPEC] | (OpenDID) 데이터 명세서(Data Specification)          | [Data Specification_ko.md](./../data%20specification/Data%20Specification_ko.md) |
 
 
 <div style="page-break-after: always;"></div>
@@ -110,6 +111,9 @@ VC의 생애주기는 VC 저장매체에서 관리된다.
 | `REVOKED`  | 폐기   | • 더이상 사용하지 않아 폐기한 상태<br>• 다른 상태로 전이 불가능          |
 
 ![VC 생애주기](images/vc_lifecycle_ko.svg)
+
+> **참고** OID4VCI로 발급하는 SD-JWT VC와 mdoc은 위 상태 대신 Token Status List의 상태(`VALID`, `SUSPENDED`, `INVALID`)를 사용한다.
+> 상태 값과 상태 전이는 [Credential Status format](./../oid4vc%20credential%20format/Credential%20Status%20format_ko.md)을 참조한다.
 
 
 ### 2.2. 클레임 원본의 위치 (location)
@@ -155,7 +159,7 @@ def enum LANGUAGE: "언어 코드"
 def enum VC_TYPE: "VC 타입"
 {
     "VerifiableCredential": "VC",
-    "CertificateVC"       : "TAS가 발급하는 가입증명서 VC",
+    "CertificateVC"       : "TA가 발급하는 가입증명서 VC",
 }
 
 def enum CLAIM_TYPE: "클레임 타입"
@@ -368,7 +372,7 @@ def object Vc: "VC object"
 - `Vc:~/proof`는 배열이 아닌 단일 객체
 - `Vc:~/evidence[]/type`은 배열이 아닌 string
 
-##### 2.3.4.1. Crendential Metadata
+##### 2.3.4.1. Credential Metadata
 
 - `~/id`: VC id는 UUID 타입을 권장하나 구현에 따라 다양한 형식을 사용할 수 있다.
 - `~/type`: VC 타입은 구현에 따른다.
@@ -409,7 +413,7 @@ def object Vc: "VC object"
 멀티 subject를 지원하는 경우 `~/credentialSubject`의 구조는 다음과 같이 배열로 변경된다.
 
 ```c#
-+ array(object) "credentialSubject": "lsit of credential subject"
++ array(object) "credentialSubject": "list of credential subject"
 {
     + did          "id"    : "subject did"
     + array(Claim) "claims": "클레임 목록", min_count(1)
@@ -436,24 +440,24 @@ VC에 대한 이슈어 서명은 `~/proof` 객체에 저장하며, 다음의 두
 
 ## 3. 가입증명서 VC
 
-"가입증명서 VC"는 DID Document 생성 직후 TAS가 엔티티에게 발급하는 VC 형태의 가입증명서이다.
+"가입증명서 VC"는 DID Document 생성 직후 TA가 엔티티에게 발급하는 VC 형태의 가입증명서이다.
 아래와 같은 종류가 있다.
 
-- TAS Certificate VC
+- TA Certificate VC
 - Provider Certificate VC
 
-### 3.1. TAS Certificate VC
+### 3.1. TA Certificate VC
 
-#### 3.1.1. Crendential Metadata
+#### 3.1.1. Credential Metadata
 
 - `~/type`: ["VerifiableCredential", "CertificateVC"]
 - `~/issuer`
-    - `id`: TAS did
+    - `id`: TA did
     - `name`: "TAS"
 - `~/evidence`
     - `[0]`
         - `type`: "DocumentVerification"
-        - `verifier`: TAS did
+        - `verifier`: TA did
         - `evidenceDocument`: "BusinessLicense"
         - `subjectPresence`: "Physical"
         - `documentPresence`: "Physical"
@@ -462,7 +466,7 @@ VC에 대한 이슈어 서명은 `~/proof` 객체에 저장하며, 다음의 두
 #### 3.1.2. Claims
 
 - `~/credentialSubject`
-    - `id`: TAS did
+    - `id`: TA did
     - `claims`: 아래 표 참조
 
 | code                     | caption      | type   | format  | attribute | value(example)       |
@@ -473,16 +477,16 @@ VC에 대한 이슈어 서명은 `~/proof` 객체에 저장하며, 다음의 두
 
 ### 3.2. Provider Certificate VC
 
-#### 3.2.1. Crendential Metadata
+#### 3.2.1. Credential Metadata
 
 - `~/type`: ["VerifiableCredential", "CertificateVC"]
 - `~/issuer`
-    - `id`: TAS did
+    - `id`: TA did
     - `name`: "TAS"
 - `~/evidence`
     - `[0]`
         - `type`: "DocumentVerification"
-        - `verifier`: TAS did
+        - `verifier`: TA did
         - `evidenceDocument`: "BusinessLicense"
         - `subjectPresence`: "Physical"
         - `documentPresence`: "Physical"
