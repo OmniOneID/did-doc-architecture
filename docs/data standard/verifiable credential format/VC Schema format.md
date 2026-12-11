@@ -19,7 +19,7 @@ VC Schema format
 
 - Subject
     - Definition of VC Schema Structure
-- Author: Kang Young-ho
+- Author: OpenSource Development Team
 - Date: 2026-11-12
 - Version: v3.0.0
 

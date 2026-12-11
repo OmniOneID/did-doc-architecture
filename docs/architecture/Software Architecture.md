@@ -19,7 +19,7 @@ Software Architecture
 ==
 
 - Subject: Explanation of Software Architecture using the C4 model  
-- Author: Kang Young-ho 
+- Author: OpenSource Development Team
 - Date: 2026-11-16  
 - Version: v3.0.0  
 

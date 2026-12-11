@@ -19,7 +19,7 @@ Software Architecture
 ==
 
 - 주제: C4 model을 이용한 Software Architecture 설명
-- 작성: 강영호
+- 작성: 오픈소스개발팀
 - 일자: 2026-11-16
 - 버전: v3.0.0
 

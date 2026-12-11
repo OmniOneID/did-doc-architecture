@@ -21,7 +21,7 @@ Verifiable Credentials format
 - 주제
     - VC(Verifiable Credentials) 데이터 형식 정의
     - 엔티티별 가입증명서 VC 데이터 정의
-- 작성: 강영호
+- 작성: 오픈소스개발팀
 - 일자: 2026-11-16
 - 버전: v3.0.0
 

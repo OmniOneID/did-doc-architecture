@@ -21,7 +21,7 @@ DID Document format
 - Subject
     - Definition of DID Document types by entity
     - Definition of keys and management data used in each DID Document
-- Author: Youngho Kang
+- Author: OpenSource Development Team
 - Date: 2026-11-16
 - Version: v3.0.0
 

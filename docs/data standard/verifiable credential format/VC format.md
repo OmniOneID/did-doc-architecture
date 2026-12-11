@@ -20,7 +20,7 @@ Verifiable Credentials format
 - Topic
     - Definition of VC (Verifiable Credentials) data format
     - Definition of entity-specific certificate VC data
-- Author: Youngho Kang
+- Author: OpenSource Development Team
 - Date: 2026-11-16
 - Version: v3.0.0
 

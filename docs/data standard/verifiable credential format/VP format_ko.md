@@ -19,7 +19,7 @@ Verifiable Presentation format
 
 - 주제
     - VP(Verifiable Presentation) 데이터 형식 정의
-- 작성: 강영호
+- 작성: 오픈소스개발팀
 - 일자: 2026-10-13
 - 버전: v3.0.0
 

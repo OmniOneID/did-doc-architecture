@@ -19,7 +19,7 @@ OpenDID Schema Definition Language
 ==
 
 - Subject: Syntax definition for expressing JSON data format
-- Author: Open Source Development Team, Kang Young-ho
+- Author: OpenSource Development Team
 - Date: 2026-10-13
 - Version: v3.0.0
 

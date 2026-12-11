@@ -21,7 +21,7 @@ DID Document format
 - 주제
     - 엔티티 별 DID Document 종류 정의
     - DID Document 별 사용되는 키 및 관리 데이터 정의
-- 작성: 강영호
+- 작성: 오픈소스개발팀
 - 일자: 2026-11-16
 - 버전: v3.0.0
 

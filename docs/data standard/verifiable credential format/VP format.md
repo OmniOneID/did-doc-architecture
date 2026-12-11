@@ -19,7 +19,7 @@ Verifiable Presentation format
 
 - Subject
     - Definition of VP (Verifiable Presentation) data format
-- Author: Kang Young-ho
+- Author: OpenSource Development Team
 - Date: 2026-11-12
 - Version: v3.0.0
 

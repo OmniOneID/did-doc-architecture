@@ -2,7 +2,7 @@ OpenDID API Documentation Writing Guide
 ==
 
 - Subject: API Documentation Writing Guide
-- Author: Open Source Development Team, Kang Youngho
+- Author: OpenSource Development Team
 - Date: 2026-11-16
 - Version: v3.0.0
 
