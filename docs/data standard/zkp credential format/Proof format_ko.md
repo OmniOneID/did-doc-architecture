@@ -21,14 +21,15 @@ Proof format
 - 주제
     - ZKP Proof 구조 정의
 - 작성: 박동준
-- 일자: 2025-04-30
-- 버전: v1.0.0
+- 일자: 2026-10-13
+- 버전: v3.0.0
 
 개정이력
 ---
 
 | 버전   | 일자       | 변경 내용 |
 | ------ | ---------- | --------- |
+| v3.0.0 | 2026-10-13 | 오타 수정 |
 | v1.0.0 | 2025-04-30 | 초안      |
 
 
@@ -57,9 +58,6 @@ Proof format
 
 본 문서는 OpenDID ZKP에서 사용하는 Proof의 구조와 관련 정보를 정의한다.
 
-
-
-
 본 문서는 Proof를 정의하기 위한 문서 형식인 Proof format을 정의하는 것을 목적으로 한다.
 format은 모두 OSD (OpenDID Schema Definition Language)로 정의한다.
 
@@ -67,9 +65,9 @@ format은 모두 OSD (OpenDID Schema Definition Language)로 정의한다.
 
 | 참조명          | 문서명                                          | 위치 |
 | --------------- | ----------------------------------------------- | ---- |
-| [OSD]           | OpenDID Schema Definition Language              |      |
-| [ZKP-DATA-SPEC] | (OpenDID) 데이터 명세서(ZKP Data Specification) |      |
-| [PROOF-FORMAT]  | (OpenDID) Proof format                          |      |
+| [OSD]           | OpenDID Schema Definition Language              | [OpenDID Schema Definition Language_ko.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [ZKP-DATA-SPEC] | (OpenDID) 데이터 명세서(ZKP Data Specification) | [ZKP Data Specification_ko.md](./../data%20specification/ZKP%20Data%20Specification_ko.md) |
+| [PROOF-FORMAT]  | (OpenDID) Proof format                          | [Proof format_ko.md](Proof%20format_ko.md) |
 
 
 <div style="page-break-after: always;"></div>

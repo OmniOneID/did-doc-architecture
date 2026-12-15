@@ -20,11 +20,12 @@ puppeteer:
 
 - 주제 : 사용자 등록의 개념 설명
 - 작성 : 오픈소스개발팀
-- 일자 : 2024-10-18
-- 버전 : v1.0.0
+- 일자 : 2026-11-16
+- 버전 : v3.0.0
 
 | 버전 | 일자       | 변경         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-16 | 오타 수정, TA 명칭 통일 |
 | v1.0.0  | 2024-10-18 | 최초 작성 |
 
 <br>
@@ -65,7 +66,7 @@ puppeteer:
     - (A1) 월렛 생성
     - (A2) 월렛 DID Document 생성
     - (A3) 월렛 식별자 생성 및 월렛 DID Document 서명
-    - (A4) TAS에 월렛 등록 - Request Register Wallet
+    - (A4) TA에 월렛 등록 - Request Register Wallet
 1. (B) 사용자 등록 절차
     - (B1) 사용자 등록 시작 요청 - Propose Register User
     - (B2) ECDH (보안 세션 수립) - Request ECDH
@@ -77,9 +78,9 @@ puppeteer:
 
 | 참조명           | 문서명                                      | 위치 |
 | ---------------- | ------------------------------------------- | ---- |
-| [OSD]            | OpenDID Schema Definition Language          |      |
-| [DATA-SPEC]      | (OpenDID) 데이터 명세서(Data Specification) |      |
-| [DIDDOC-FORMAT]  | (OpenDID) DID Document format               |      |
+| [OSD]            | OpenDID Schema Definition Language          | [OpenDID Schema Definition Language_ko.md](./../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [DATA-SPEC]      | (OpenDID) 데이터 명세서(Data Specification) | [Data Specification_ko.md](./../data%20standard/data%20specification/Data%20Specification_ko.md) |
+| [DIDDOC-FORMAT]  | (OpenDID) DID Document format               | [DID Document format_ko.md](./../data%20standard/did%20document%20format/DID%20Document%20format_ko.md) |
 
 
 <div style="page-break-after: always;"></div>
@@ -161,7 +162,7 @@ def object OwnerDidDoc: "DID Document with the owner proofs"
 def object AttestedDidDoc: "Provider attested DID Document - Attestation 서명 첨부"
 {
     + walletId  "walletId"   : "wallet id"
-    + mulitbase "ownerDidDoc": "multibase(OwnerDidDoc)"
+    + multibase "ownerDidDoc": "multibase(OwnerDidDoc)"
     + Provider  "provider"   : "provider 정보"
     + multibase "nonce"      : "provider nonce", byte_length(16)
     // DID Document를 사용할 장치 또는 사용자를 관리하는 사업자의 증명
@@ -170,7 +171,7 @@ def object AttestedDidDoc: "Provider attested DID Document - Attestation 서명 
 
 def object SignedDidDoc: "Wallet signed DID Document - 월렛 서명 첨부"
 {
-    + mulitbase "ownerDidDoc": "multibase(OwnerDidDoc)"
+    + multibase "ownerDidDoc": "multibase(OwnerDidDoc)"
     + object    "wallet"     : "wallet information"
     {
         + walletId "id" : "wallet id"
@@ -182,7 +183,7 @@ def object SignedDidDoc: "Wallet signed DID Document - 월렛 서명 첨부"
 
 def object InvokedDidDoc: "Controller signed DID Document - Invocation 서명 첨부"
 {
-    + mulitbase   "didDoc"    : "multibase(DidDoc)"
+    + multibase   "didDoc"    : "multibase(DidDoc)"
     + Provider    "controller": "controller 정보"
     + multibase   "nonce"     : "controller nonce", byte_length(16)
     + InvokeProof "proof"     : "controller's invocation proof"
@@ -317,7 +318,7 @@ SDK와 월렛 사업자 서버간의 통신에 대한 규정은 본 문서의 �
     - 인가앱이 요청한 기능을 수행할 수 있는 월렛토큰을 제출하였는지 검증
     - 한 순간에 하나의 월렛토큰만 존재하도록 관리
 1. VC 관련 기능
-    - TAS에 VC 발급을 요청하고 발급 받은 VC를 월렛 내에 안전하게 저장
+    - TA에 VC 발급을 요청하고 발급 받은 VC를 월렛 내에 안전하게 저장
     - 적절한 월렛토큰 검증 후 인가앱에 VC 제공
 1. VP 관련 기능
     - 적절한 월렛토큰 검증 후 VP 생성 및 암호화 (제출은 인가앱이 수행)

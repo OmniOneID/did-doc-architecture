@@ -2,11 +2,12 @@
 
 - Subject: Open DID Token
 - Author: OpenSource Development Team
-- Date: 2024-10-18
-- Version: v1.0.0
+- Date: 2026-11-16
+- Version: v3.0.0
 
 | Version | Date       | Changes         |
 | ------- | ---------- | --------------- |
+| v3.0.0  | 2026-11-16 | Add local Wallet Token, Fix image references, Unify TA naming |
 | v1.0.0  | 2024-10-18 | Initial version |
 
 <br>
@@ -18,8 +19,8 @@ This document details the functions and data specifications of the tokens used i
 
 | Reference Name | Document Name                                         | Location                               |
 | ---------------| ------------------------------------------------------| -------------------------------------- |
-| [OSD]          | OpenDID Schema Definition Language                    |                                        |
-| [DATA-SPEC]    | (OpenDID) Data Specification                          |                                        |
+| [OSD]          | OpenDID Schema Definition Language                    | [OpenDID Schema Definition Language.md](./../guide/osd/OpenDID%20Schema%20Definition%20Language.md) |
+| [DATA-SPEC]    | (OpenDID) Data Specification                          | [Data Specification.md](./../data%20standard/data%20specification/Data%20Specification.md) |
 
 ## Necessity of Tokens
 Tokens are necessary to maintain security and authentication within the Open DID system. The following are the primary reasons for needing tokens:
@@ -42,7 +43,7 @@ Wallet Token is a token that allows an app to access a wallet, and it is issued 
 #### Wallet Token Issuance Process
 Below is a summary diagram of the Wallet Token issuance process.
 
-![proc_wallet_token](./images/proc_wallet_token_ko.svg)
+![proc_wallet_token](./images/proc_wallet_token.svg)
 
 1. The CApp requests the WalletTokenSeed from the wallet.
 2. The wallet generates the WalletTokenSeed and delivers it to the CApp.
@@ -57,7 +58,7 @@ Below is a summary diagram of the Wallet Token issuance process.
 11. The CApp submits the Wallet Token whenever it uses the wallet.
 
 #### Detailed Wallet Token Issuance Process
-![proc_wallet_token_detail](./images/proc_wallet_token_detail_ko.svg)
+![proc_wallet_token_detail](./images/proc_wallet_token_detail.svg)
 
 #### Wallet Token Data
 Below are the data specifications necessary for generating a Wallet Token. For more details, please refer to [DATA-SPEC].
@@ -87,8 +88,16 @@ def object WalletTokenData: "wallet token data"
 }
 ```
 
+#### Local Wallet Token
+Starting with OpenDID 3.0, the wallet can issue a Wallet Token without going through the CApp Service. This is called a local Wallet Token.
+
+* **Purpose**: Issued only for VC retrieval and VP presentation. The available `purpose` values are `ListVc` (11), `DetailVc` (12), `PresentVp` (10), and `ListVcAndPresentVp` (14).
+* **Issuance condition**: Can be issued only by a wallet that has completed personalization (Personalize).
+* **Validity**: 30 minutes.
+* **Retention**: The wallet keeps only one Wallet Token. A local Wallet Token and a Wallet Token issued through the CApp Service replace each other.
+
 ### Server Token
-Server Token is a token that allows an app to access services like TA (Trusted Application), issued by the service server.
+Server Token is a token that allows an app to access services like TA (Trust Agent), issued by the service server.
 
 #### Server Token Terminology
 * **Signed Wallet Info**: Signed wallet information provided by the wallet to the CApp, used by TA to verify the wallet.
@@ -101,7 +110,7 @@ Server Token is a token that allows an app to access services like TA (Trusted A
 
 #### Server Token Issuance Process
 
-![proc_server_token](./images/proc_server_token_ko.svg)
+![proc_server_token](./images/proc_server_token.svg)
 
 1. The CApp requests the SignedWalletInfo from the wallet.
 2. The wallet generates the SignedWalletInfo and delivers it to the CApp.
@@ -120,7 +129,7 @@ Server Token is a token that allows an app to access services like TA (Trusted A
 
 #### Detailed Server Token Issuance Process
 
-![proc_server_token_detail](./images/proc_server_token_detail_ko.svg)
+![proc_server_token_detail](./images/proc_server_token_detail.svg)
 
 #### Server Token Data
 Below are the data specifications necessary for generating a Server Token. For more details, please refer to [DATA-SPEC].

@@ -19,15 +19,16 @@ Verifiable Presentation format
 
 - 주제
     - VP(Verifiable Presentation) 데이터 형식 정의
-- 작성: 강영호
-- 일자: 2024-09-03
-- 버전: v1.0.0
+- 작성: 오픈소스개발팀
+- 일자: 2026-10-13
+- 버전: v3.0.0
 
 개정이력
 ---
 
 | 버전   | 일자       | 변경 내용 |
 | ------ | ---------- | --------- |
+| v3.0.0 | 2026-10-13 | 오타 수정 |
 | v1.0.0 | 2024-09-03 | 초안      |
 
 
@@ -65,9 +66,9 @@ Verifiable Presentation format
 | [VC-MODEL]  | Verifiable Credentials Data Model v2.0               | https://www.w3.org/TR/vc-data-model-2.0/ |
 | [VC-IMPL]   | Verifiable Credentials Implementation Guidelines 1.0 | https://www.w3.org/TR/vc-imp-guide/      |
 | [VC-DATA]   | Verifiable Credential Data Integrity 1.0             | https://w3c.github.io/vc-data-integrity  |
-| [OSD]       | OpenDID Schema Definition Language                   |                                          |
-| [DATA-SPEC] | (OpenDID) 데이터 명세서(Data Specification)          |                                          |
-| [VC-FORMAT] | (OpenDID) VC format                                  |                                          |
+| [OSD]       | OpenDID Schema Definition Language                   | [OpenDID Schema Definition Language_ko.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language_ko.md) |
+| [DATA-SPEC] | (OpenDID) 데이터 명세서(Data Specification)          | [Data Specification_ko.md](./../data%20specification/Data%20Specification_ko.md) |
+| [VC-FORMAT] | (OpenDID) VC format                                  | [VC format_ko.md](VC%20format_ko.md) |
 
 
 <div style="page-break-after: always;"></div>
@@ -94,7 +95,7 @@ def enum VP_TYPE: "VP 타입"
 `Vp` object는 Holder가 Verifier에게 제출하는 Verifiable Presentation으로서 아래와 같은 구조를 가진다.
 
 - Presentation Metadata
-- Verifiable Crendential(s)
+- Verifiable Credential(s)
 - Proof(s)
 
 ```c#
@@ -113,7 +114,7 @@ def object Vp: "VP object"
     + multibase      "verifierNonce": "verifier nonce", byte_length(16)
 
     //---------------------------------------------------------------------------
-    // Verifiable Crendential(s)
+    // Verifiable Credential(s)
     //---------------------------------------------------------------------------
     + array(object) "verifiableCredential": "VC 목록"
     {
@@ -176,7 +177,7 @@ VP에 대한 정보를 포함한다.
         1. verifier의 요청에 대한 제출임을 확인(verifier가 일치여부 확인 필요)
         2. VP 중복 제출 방지
 
-##### 2.1.2.2. Verifiable Crendential(s)
+##### 2.1.2.2. Verifiable Credential(s)
 
 제출하는 VC와, 해당 VC 내 선택된 클레임에 대한 정보와 서명을 포함한다.
 
