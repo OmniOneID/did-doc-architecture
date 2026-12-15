@@ -40,7 +40,7 @@ OPEN DID 시스템은 아래와 같은 원칙으로 오픈소스를 제공하고
 ## 2. 용어집
 OpenDID 플랫폼에서 사용되는 주요 용어를 이해하는 것은 프로젝트의 개념을 파악하는 데 매우 중요합니다.
 
-각 용어에 대한 자세한 설명은 [glossary.md](docs/guide/glossary.md)에서 확인할 수 있습니다.
+각 용어에 대한 자세한 설명은 [glossary_ko.md](docs/guide/glossary_ko.md)에서 확인할 수 있습니다.
 
 ## 3. 시스템 구조
 OpenDID의 전체적인 시스템 구성을 이해하기 위해, OpenDID의 컴포넌트와 소프트웨어 아키텍처를 참조하세요.
@@ -83,16 +83,21 @@ OpenDID 표준은 상호운용성을 촉진하고, 보안성을 강화하며, �
 1. [did-cli-tool-server](https://github.com/OmniOneID/did-cli-tool-server)
 1. [did-common-sdk-server](https://github.com/OmniOneID/did-common-sdk-server)
 1. [did-zkp-sdk-server](https://github.com/OmniOneID/did-zkp-sdk-server)
+1. [did-issuer-sdk-server](https://github.com/OmniOneID/did-issuer-sdk-server)
+1. [did-ta-sdk-server](https://github.com/OmniOneID/did-ta-sdk-server)
+1. [did-verifier-sdk-server](https://github.com/OmniOneID/did-verifier-sdk-server)
 
 #### Mobile SDK 
 
 1. [did-client-sdk-aos](https://github.com/OmniOneID/did-client-sdk-aos)
 1. [did-client-sdk-ios](https://github.com/OmniOneID/did-client-sdk-ios)
 1. [did-client-sdk-aos-kotlin](https://github.com/OmniOneID/did-client-sdk-aos-kotlin)
+1. [did-proximity-sdk-android](https://github.com/OmniOneID/did-proximity-sdk-android)
+1. [did-proximity-sdk-ios](https://github.com/OmniOneID/did-proximity-sdk-ios)
 
 #### Server Application 
 
-1. [did-besu-contact](https://github.com/OmniOneID/did-besu-contract)
+1. [did-besu-contract](https://github.com/OmniOneID/did-besu-contract)
 1. [did-issuer-server](https://github.com/OmniOneID/did-issuer-server)
 1. [did-ta-server](https://github.com/OmniOneID/did-ta-server)
 1. [did-verifier-server](https://github.com/OmniOneID/did-verifier-server)
@@ -102,11 +107,30 @@ OpenDID 표준은 상호운용성을 촉진하고, 보안성을 강화하며, �
 1. [did-wallet-server](https://github.com/OmniOneID/did-wallet-server)
 1. [did-ledger-service-server](https://github.com/OmniOneID/did-ledger-service-server)
 1. [did-orchestrator-server](https://github.com/OmniOneID/did-orchestrator-server)
+1. [did-omn-resolver-driver-server](https://github.com/OmniOneID/did-omn-resolver-driver-server)
+1. [did-proxy-server](https://github.com/OmniOneID/did-proxy-server)
 
 #### Mobile Application 
 
 1. [did-ca-aos](https://github.com/OmniOneID/did-ca-aos)
 1. [did-ca-ios](https://github.com/OmniOneID/did-ca-ios)
+1. [did-proximity-verifier-android](https://github.com/OmniOneID/did-proximity-verifier-android)
+1. [did-proximity-verifier-ios](https://github.com/OmniOneID/did-proximity-verifier-ios)
+
+#### PoC
+
+OPEN DID 구성요소와 별도로 신규 기술을 검증한 프로젝트입니다.
+
+1. [poc-oid4vc](https://github.com/OmniOneID/poc-oid4vc): OID4VC 기반 발급·제출 및 mdoc 근접 제출 검증
+    - 목적: OID4VC 발급·검증 흐름 확인, DID 기반 VC 생태계 구축 가능성 평가, ISO/IEC 18013-5 mdoc 근접 제출 검증
+    - 대상 표준: OID4VCI 1.0, OID4VP 1.0, ISO/IEC 18013-5(1판)
+    - 대상 형식: SD-JWT VC, mdoc
+    - 구성: Issuer·Verifier 서버, Android·iOS 월렛 앱, Android·iOS mdoc 리더 앱, Android SD-JWT VC·mdoc SDK
+    - 검증 결과는 OpenDID 3.0의 OID4VC 기능에 반영
+1. [poc-pqc](https://github.com/OmniOneID/poc-pqc): 양자내성암호(PQC) 적용 검증
+    - 목적: 양자 컴퓨팅 위협에 대비해 OPEN DID의 DID·VC 체계를 PQC로 전환할 수 있는지 검증
+    - 알고리즘: 서명 ML-DSA-44(FIPS 204), 키 교환 ML-KEM-768(FIPS 203)
+    - 단계: 1단계 구성요소별 기술 검증 → 2단계 월렛 중심 프로토콜 검증(Mock 서버) → 3단계 OPEN DID v2.0 서버 연동 및 성능 측정
 
 ## 6. Folder Structure
 ```
@@ -124,7 +148,8 @@ did-doc-architecture
         ├── data standard
         ├── guide
         ├── rules
-        └── security
+        ├── security
+        └── sequence
 ```
 
 |  이름 |         역할                    |
@@ -142,6 +167,7 @@ did-doc-architecture
 | ┖ guide |  문서 작성 방법 및 OSD 문법            |
 | ┖ rules |  코딩 스타일 및 커밋 규칙            |
 | ┖ security |  보안취약점 보고 및 보안정책           |
+| ┖ sequence |  상세·간략 시퀀스 다이어그램           |
 
 ## 7. Contributing
 Contributing 및 pull request 제출 절차에 대한 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)와 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) 를 참조하세요.

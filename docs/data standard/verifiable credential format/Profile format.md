@@ -20,16 +20,17 @@ Profile format
 - Subject
     - Profile Structure Definition
 - Author: OpenSource Development Team
-- Date: 2025-05-09
-- Version: v2.0.0
+- Date: 2026-11-16
+- Version: v3.0.0
 
 Revision History
 ---
 
 | Version | Date       | Changes         |
 | ------- | ---------- | --------------- |
-| v1.0.0  | 2024-09-03 | Initial version |
+| v3.0.0 | 2026-11-16 | Fix typos, Revise wording, Add Profile structure diagram, Add reference documents, Unify TA naming |
 | v2.0.0 | 2025-05-09 | Add ZKP data     |
+| v1.0.0  | 2024-09-03 | Initial version |
 
 
 <div style="page-break-after: always;"></div>
@@ -41,6 +42,7 @@ Table of Contents
 
 - [1. Overview](#1-overview)
   - [1.1. Purpose](#11-purpose)
+  - [1.2. Reference Documents](#12-reference-documents)
 - [2. General Matters](#2-general-matters)
   - [2.1. Data Types and Constants](#21-data-types-and-constants)
 - [3. Issue Profile](#3-issue-profile)
@@ -62,10 +64,15 @@ Table of Contents
 
 ## 1. Overview
 
-The Profile is the request information provided to the Holder when the Issuer issues a VC or the Verifier receives a VP presentation. There are two types as follows:
+The Profile is the request information provided to the Holder when the Issuer issues a VC or the Verifier receives a VP presentation. There are three types as follows:
 
 - Issue Profile: Issuance Request Information
 - Verify Profile: Verification Request Information
+- ProofRequest Profile: ZKP Verification Request Information
+
+The three Profiles share the same metadata and proof structure, and differ only in the contents of `profile`.
+
+![Profile Structure](images/profile_structure.svg)
 
 How the Profile is transmitted to the Holder's device is beyond the scope of this document, but examples include:
 
@@ -76,6 +83,15 @@ How the Profile is transmitted to the Holder's device is beyond the scope of thi
 ### 1.1. Purpose
 
 The purpose of this document is to define the structure of various Profiles and explain how to use them. As mentioned earlier, the methods of transmitting Profiles between entities are not covered in this document and should be implemented separately according to the requirements of each implementation.
+
+### 1.2. Reference Documents
+
+| Reference Name     | Document Name                               | Location |
+| ------------------ | ------------------------------------------- | -------- |
+| [OSD]              | OpenDID Schema Definition Language          | [OpenDID Schema Definition Language.md](./../../guide/osd/OpenDID%20Schema%20Definition%20Language.md) |
+| [DATA-SPEC]        | (OpenDID) Data Specification                | [Data Specification.md](./../data%20specification/Data%20Specification.md) |
+| [ZKP-DATA-SPEC]    | (OpenDID) ZKP Data Specification            | [ZKP Data Specification.md](./../data%20specification/ZKP%20Data%20Specification.md) |
+| [VC-SCHEMA-FORMAT] | (OpenDID) VC Schema format                  | [VC Schema format.md](VC%20Schema%20format.md) |
 
 ## 2. General Matters
 
@@ -109,6 +125,7 @@ def enum PROFILE_TYPE: "profile type"
 {
     "IssueProfile" : "Issuance Request Information",
     "VerifyProfile": "Verification Request Information",
+    "ProofRequestProfile": "ZKP Verification Request Information",
 }
 
 def enum ECC_CURVE_TYPE: "ECC curve type"
@@ -274,7 +291,7 @@ def object IssueProfile: "Issue Profile"
                   "masterSecret": "211...206"
                }
             }
-
+        },
         "process": {
             "endpoints": ["https://woosan.ac.kr/issue"],
             "reqE2e": {
@@ -377,7 +394,7 @@ def object VerifyProfile: "Verify Profile"
     - `displayClaims`
         - The list of claims to be displayed to the user, regardless of whether they are optional or required
         - Items included in `requiredClaims` should not be allowed to be deselected
-        - `displayClaims`에 없으나 `requiredClaims`에는 있는 항목의 제출 여부는 TAS의 정책으로 결정
+        - Whether to submit items that are in `requiredClaims` but not in `displayClaims` is determined by the TA policy
         - If unspecified, all claims should be displayed on the screen
     - `requiredClaims`
         - The list of claims that must be submitted
@@ -458,7 +475,7 @@ The ProofRequest Profile is a structured data bundle through which the Verifier 
 | Category    | Details                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
 | Verify Info | • Name, DID, Reference URL  |
-| ProofRequest      | • Name of the proof request <br>• Attributes the Holder must disclose explicitlyt<br>• Predicates the Holder must satisfy (e.g., ≥, ≤) |
+| ProofRequest      | • Name of the proof request <br>• Attributes the Holder must disclose explicitly<br>• Predicates the Holder must satisfy (e.g., ≥, ≤) |
 | ZKP Proof Submission Method | • Information related to encrypted submission (recipient public key, nonce, algorithm, etc.) |
 
 
@@ -473,7 +490,7 @@ def object ProofRequestProfile: "ProofRequest Profile"
     // Profile Metadata
     //--------------------------------------------------------------------------
     + uuid         "id"         : "profile id"
-    + PROFILE_TYPE "type"       : "profile type", value("VerifyProfile")
+    + PROFILE_TYPE "type"       : "profile type", value("ProofRequestProfile")
     + string       "title"      : "profile title"
     - string       "description": "profile description", default(""), emptiable(true)
     - LogoImage    "logo"       : "logo image for presentation"
@@ -514,7 +531,7 @@ def object ProofRequestProfile: "ProofRequest Profile"
 ```json
 {
     "id": "d1f26925-6743-4609-9932-e909dda0299f",
-    "type": "VerifyProfile",
+    "type": "ProofRequestProfile",
     "title": "MyShopping Student ID Verification",
     "description": "Discounts are not available if personal identifier submission is not agreed.",
     "encoding": "UTF-8",
@@ -558,7 +575,7 @@ def object ProofRequestProfile: "ProofRequest Profile"
             "publicKey": "zpuheLvAneYCdu3hjpdqF9BotnEpM2v7BmidRq5QBLKej",
             "cipher": "AES-256-CBC",
             "padding": "PKCS5"
-        },
+        }
     },  
     "proof": {
         "type": "Secp256r1Signature2018",
