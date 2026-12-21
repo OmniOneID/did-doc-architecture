@@ -83,16 +83,21 @@ For more information, refer to the following documents:
 1. [did-cli-tool-server](https://github.com/OmniOneID/did-cli-tool-server)
 1. [did-common-sdk-server](https://github.com/OmniOneID/did-common-sdk-server)
 1. [did-zkp-sdk-server](https://github.com/OmniOneID/did-zkp-sdk-server)
+1. [did-issuer-sdk-server](https://github.com/OmniOneID/did-issuer-sdk-server)
+1. [did-ta-sdk-server](https://github.com/OmniOneID/did-ta-sdk-server)
+1. [did-verifier-sdk-server](https://github.com/OmniOneID/did-verifier-sdk-server)
 
 #### Mobile SDK 
 
 1. [did-client-sdk-aos](https://github.com/OmniOneID/did-client-sdk-aos)
 1. [did-client-sdk-ios](https://github.com/OmniOneID/did-client-sdk-ios)
 1. [did-client-sdk-aos-kotlin](https://github.com/OmniOneID/did-client-sdk-aos-kotlin)
+1. [did-proximity-sdk-android](https://github.com/OmniOneID/did-proximity-sdk-android)
+1. [did-proximity-sdk-ios](https://github.com/OmniOneID/did-proximity-sdk-ios)
 
 #### Server Application 
 
-1. [did-besu-contact](https://github.com/OmniOneID/did-besu-contract)
+1. [did-besu-contract](https://github.com/OmniOneID/did-besu-contract)
 1. [did-issuer-server](https://github.com/OmniOneID/did-issuer-server)
 1. [did-ta-server](https://github.com/OmniOneID/did-ta-server)
 1. [did-verifier-server](https://github.com/OmniOneID/did-verifier-server)
@@ -102,11 +107,30 @@ For more information, refer to the following documents:
 1. [did-wallet-server](https://github.com/OmniOneID/did-wallet-server)
 1. [did-ledger-service-server](https://github.com/OmniOneID/did-ledger-service-server)
 1. [did-orchestrator-server](https://github.com/OmniOneID/did-orchestrator-server)
+1. [did-omn-resolver-driver-server](https://github.com/OmniOneID/did-omn-resolver-driver-server)
+1. [did-proxy-server](https://github.com/OmniOneID/did-proxy-server)
 
 #### Mobile Application 
 
 1. [did-ca-aos](https://github.com/OmniOneID/did-ca-aos)
 1. [did-ca-ios](https://github.com/OmniOneID/did-ca-ios)
+1. [did-proximity-verifier-android](https://github.com/OmniOneID/did-proximity-verifier-android)
+1. [did-proximity-verifier-ios](https://github.com/OmniOneID/did-proximity-verifier-ios)
+
+#### PoC
+
+These are projects that validated new technologies separately from the OPEN DID components.
+
+1. [poc-oid4vc](https://github.com/OmniOneID/poc-oid4vc): Validation of OID4VC-based issuance and presentation, and mdoc proximity presentation
+    - Goals: Understand the OID4VC issuance and verification flows, evaluate the feasibility of building a DID-based VC ecosystem, and validate ISO/IEC 18013-5 mdoc proximity presentation
+    - Target standards: OID4VCI 1.0, OID4VP 1.0, ISO/IEC 18013-5 (1st edition)
+    - Target formats: SD-JWT VC, mdoc
+    - Components: Issuer and Verifier servers, Android and iOS wallet apps, Android and iOS mdoc reader apps, Android SD-JWT VC and mdoc SDKs
+    - The results are reflected in the OID4VC features of OpenDID 3.0
+1. [poc-pqc](https://github.com/OmniOneID/poc-pqc): Validation of applying post-quantum cryptography (PQC)
+    - Goal: Validate whether the DID and VC system of OPEN DID can be migrated to PQC in preparation for the quantum-computing threat
+    - Algorithms: ML-DSA-44 (FIPS 204) for signatures, ML-KEM-768 (FIPS 203) for key exchange
+    - Phases: Phase 1 per-component technical validation → Phase 2 wallet-centric protocol validation (Mock server) → Phase 3 integration with OPEN DID v2.0 servers and performance measurement
 
 ## 6. Folder Structure
 ```
@@ -124,7 +148,8 @@ did-doc-architecture
         ├── data standard
         ├── guide
         ├── rules
-        └── security
+        ├── security
+        └── sequence
 ```
 
 | Name               | Description                                   |
@@ -142,6 +167,7 @@ did-doc-architecture
 | ┖ guide            | Document Creation Method and OSD Syntax       |
 | ┖ rules            | Code Style and Commit Guidelines              |
 | ┖ security         | Security policies and vulnerability reporting |
+| ┖ sequence         | Detailed and simple sequence diagrams         |
 
 
 ## 7. Contributing
